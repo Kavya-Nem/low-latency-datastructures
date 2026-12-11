@@ -98,7 +98,7 @@ BST::Node* BST::search(Node *R, keyType k) const {
   }
 }
 
-BST::Node* BST::findMin(Node *R) {,
+BST::Node* BST::findMin(Node *R) {
   if (R->left == this->nil || R->left == nullptr) {
     return (R);
   }
