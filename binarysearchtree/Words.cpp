@@ -1,6 +1,3 @@
-/***
-* Main program. Reads an input file, extracts unique words, and outputs in alphabetical order using index BST.
-***/
 
 # include <cmath>
 # include <fstream>
