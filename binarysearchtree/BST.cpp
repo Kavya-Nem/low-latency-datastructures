@@ -20,7 +20,7 @@ BST::BST() {
   this->num_pairs = 0;
 }
 
-BST::BST(const BST &A) {
+BST::BST(const BST& A) {
   this->nil = new Node("nil", 0);
   this->num_pairs = 0;
   this->root = this->nil;
@@ -33,7 +33,7 @@ BST::~BST() {
   delete (this->nil);
 }
 
-void BST::inOrderString(string &s, Node *R) const {
+void BST::inOrderString(string& s, Node *R) const {
   if (R->left == nullptr || R->right == nullptr) {
     return;
   } else if (R->left != this->nil) {
@@ -45,7 +45,7 @@ void BST::inOrderString(string &s, Node *R) const {
   }
 }
 
-void BST::preOrderString(string &s, Node *R) const {
+void BST::preOrderString(string& s, Node* R) const {
   if (R->left == nullptr || R->right == nullptr) {
     return;
   }
@@ -58,7 +58,7 @@ void BST::preOrderString(string &s, Node *R) const {
   }
 }
 
-void BST::preOrderCopy(Node *R, Node *N) {
+void BST::preOrderCopy(Node* R, Node* N) {
   if (R == N) {
     return;
   }
@@ -71,7 +71,7 @@ void BST::preOrderCopy(Node *R, Node *N) {
   }
 }
 
-void BST::postOrderDelete(Node *R) {
+void BST::postOrderDelete(Node* R) {
   if (R == this->nil) {
     return;
   }
@@ -88,7 +88,7 @@ void BST::postOrderDelete(Node *R) {
   this->num_pairs--;
 }
 
-BST::Node* BST::search(Node *R, keyType k) const {
+BST::Node* BST::search(Node* R, keyType k) const {
   if (R == this->nil || R->key == k) {
     return (R);
   } else if (k > R->key) {
@@ -98,21 +98,21 @@ BST::Node* BST::search(Node *R, keyType k) const {
   }
 }
 
-BST::Node* BST::findMin(Node *R) {
+BST::Node* BST::findMin(Node* R) {
   if (R->left == this->nil || R->left == nullptr) {
     return (R);
   }
   return (this->findMin(R->left));
 }
 
-BST::Node* BST::findMax(Node *R) {
+BST::Node* BST::findMax(Node* R) {
   if (R->right == this->nil || R->right == nullptr) {
     return (R);
   }
   return (this->findMax(R->right));
 }
 
-BST::Node* BST::findNext(Node *N) {
+BST::Node* BST::findNext(Node* N) {
   if (N == this->nil || N == this->findMax(this->root)) {
     return (this->nil);
   }
@@ -126,7 +126,7 @@ BST::Node* BST::findNext(Node *N) {
   }
 }
 
-BST::Node* BST::findPrev(Node *N) {
+BST::Node* BST::findPrev(Node* N) {
   if (N == this->nil || N == this->findMin(this->root)) {
     return (this->nil);
   }
@@ -200,7 +200,7 @@ void BST::setValue(keyType k, valType v) {
       this->root->left = this->nil;
       this->root->right = this->nil;
     } else {
-      Node *N = this->root;
+      Node* N = this->root;
       while (true) {
         if (k < N->key && N->left != this->nil) {
           N = N->left;
@@ -210,7 +210,7 @@ void BST::setValue(keyType k, valType v) {
           break;
         }
       }
-      Node *newNode = new Node(k, v);
+      Node* newNode = new Node(k, v);
       this->num_pairs++;
       if (k < N->key) {
         N->left = newNode;
@@ -229,7 +229,7 @@ void BST::remove(keyType k) {
     throw out_of_range("Binary Search Tree: remove(): key " + k +
                        " does not exist");
   }
-  Node *N = this->search(this->root, k);
+  Node* N = this->search(this->root, k);
   if (N->left == this->nil && N->right == this->nil) {
     if ((N->parent)->left == N) {
       (N->parent)->left = this->nil;
@@ -263,7 +263,7 @@ void BST::remove(keyType k) {
       this->root = N->left;
     }
   } else {
-    Node *next = this->findNext(N);
+    Node* next = this->findNext(N);
     if ((N->parent)->left == N) {
       (N->parent)->left = next;
     }
@@ -330,17 +330,17 @@ string BST::pre_string() const {
   return (s);
 }
 
-bool BST::equals(const BST &A) const {
+bool BST::equals(const BST& A) const {
   return (this->to_string() == A.to_string());
 }
 
-ostream& operator<<(ostream &stream, BST &A) {
+ostream& operator<<(ostream& stream, BST& A) {
   return (stream << A.to_string());
 }
 
-bool operator==(const BST &A, const BST &B) { return (A.equals(B)); }
+bool operator==(const BST& A, const BST& B) { return (A.equals(B)); }
 
-BST& BST::operator=(const BST &A) {
+BST& BST::operator=(const BST& A) {
   if (this != &A) {
     BST temp = A;
     swap(this->nil, temp.nil);
