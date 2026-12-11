@@ -22,9 +22,9 @@ jobs:
       - name: Init submodules
         run: git submodule update --init --remote
       - name: Install toolchain (valgrind, bc, GNU time)
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends valgrind bc time
+        run: sudo apt-get install -y --no-install-recommends valgrind bc time
+
+
       - name: Build & test ${{ matrix.data-structure }}
         run: |
           cd ${{ matrix.data-structure }}
@@ -36,4 +36,3 @@ jobs:
         with:
           name: ${{ matrix.data-structure }}
           path: ${{ matrix.data-structure }}/*.txt
-
