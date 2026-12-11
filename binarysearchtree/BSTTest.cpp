@@ -35,6 +35,5 @@ int main() {
 }
 /* Expected Output:
 b : 25
-
 All Unit Assertions Passed Cleanly!
 */
