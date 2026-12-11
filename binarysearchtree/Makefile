@@ -48,3 +48,4 @@ check$(MAIN) : $(MAIN)
 
 check$(TEST) : $(TEST)
 	$(MEMCHECK) ./$(TEST)
+
