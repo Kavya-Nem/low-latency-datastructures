@@ -1,37 +1,37 @@
-# include <iostream>
-# include <cassert>
-# include <stdexcept>
-# include "binarysearchtree.h"
+#include "binarysearchtree.h"
+#include <cassert>
+#include <iostream>
+#include <stdexcept>
 
 using namespace std;
 
 int main() {
-	BST A ;
-	assert(A.size() == 0);
-	assert(A.contains("a") == false);
-	assert(A.hasCurrent() == false);
-	A.setValue ("a", 10);
-	A.setValue ("b", 20);
-	A.setValue ("a", 30);
-	assert(A.getValue("a") == 30);
-	A.clear();
-	A.setValue ("a", 15);
-	A.remove("a");
-	A.setValue ("b", 25);
-	A.begin();
-	assert(A.currentKey() == "b");
-	assert(A.currentVal() == 25);
-	A.end();
-	A.next();
-	A.end();
-	A.prev();
-	assert(A.to_string() == "b : 25\n");
-	assert(A.pre_string() == "b\n");
-	assert(A == A);
-	cout << A << endl;
-	BST B = A ;
-	cout << "All Unit Assertions Passed Cleanly!" << endl;
-	return 0 ;
+  BST A;
+  assert(A.size() == 0);
+  assert(A.contains("a") == false);
+  assert(A.hasCurrent() == false);
+  A.setValue("a", 10);
+  A.setValue("b", 20);
+  A.setValue("a", 30);
+  assert(A.getValue("a") == 30);
+  A.clear();
+  A.setValue("a", 15);
+  A.remove("a");
+  A.setValue("b", 25);
+  A.begin();
+  assert(A.currentKey() == "b");
+  assert(A.currentVal() == 25);
+  A.end();
+  A.next();
+  A.end();
+  A.prev();
+  assert(A.to_string() == "b : 25\n");
+  assert(A.pre_string() == "b\n");
+  assert(A == A);
+  cout << A << endl;
+  BST B = A;
+  cout << "All Unit Assertions Passed Cleanly!" << endl;
+  return 0;
 }
 /* Expected Output:
 b : 25
