@@ -88,7 +88,7 @@ void BST::postOrderDelete(Node *R) {
   this->num_pairs--;
 }
 
-BST::Node *BST::search(Node *R, keyType k) const {
+BST::Node* BST::search(Node *R, keyType k) const {
   if (R == this->nil || R->key == k) {
     return (R);
   } else if (k > R->key) {
@@ -98,21 +98,21 @@ BST::Node *BST::search(Node *R, keyType k) const {
   }
 }
 
-BST::Node *BST::findMin(Node *R) {
+BST::Node* BST::findMin(Node *R) {,
   if (R->left == this->nil || R->left == nullptr) {
     return (R);
   }
   return (this->findMin(R->left));
 }
 
-BST::Node *BST::findMax(Node *R) {
+BST::Node* BST::findMax(Node *R) {
   if (R->right == this->nil || R->right == nullptr) {
     return (R);
   }
   return (this->findMax(R->right));
 }
 
-BST::Node *BST::findNext(Node *N) {
+BST::Node* BST::findNext(Node *N) {
   if (N == this->nil || N == this->findMax(this->root)) {
     return (this->nil);
   }
@@ -126,7 +126,7 @@ BST::Node *BST::findNext(Node *N) {
   }
 }
 
-BST::Node *BST::findPrev(Node *N) {
+BST::Node* BST::findPrev(Node *N) {
   if (N == this->nil || N == this->findMin(this->root)) {
     return (this->nil);
   }
@@ -150,12 +150,12 @@ bool BST::contains(keyType k) const {
   }
 }
 
-valType &BST::getValue(keyType k) const {
+valType& BST::getValue(keyType k) const {
   if (!(this->contains(k))) {
     throw out_of_range("Binary Search Tree: getValue(): key " + k +
                        " does not exist");
   }
-  return (const_cast<valType &>((this->search(this->root, k))->val));
+  return (const_cast<valType&>((this->search(this->root, k))->val));
 }
 
 bool BST::hasCurrent() const {
@@ -174,12 +174,12 @@ keyType BST::currentKey() const {
   return ((this->current)->key);
 }
 
-valType &BST::currentVal() const {
+valType& BST::currentVal() const {
   if (!(this->hasCurrent())) {
     throw out_of_range(
         "Binary Search Tree: currentVal(): current key is undefined");
   }
-  return (const_cast<valType &>((this->current)->val));
+  return (const_cast<valType&>((this->current)->val));
 }
 
 void BST::clear() {
@@ -332,13 +332,13 @@ bool BST::equals(const BST &A) const {
   return (this->to_string() == A.to_string());
 }
 
-ostream &operator<<(ostream &stream, BST &A) {
+ostream& operator<<(ostream &stream, BST &A) {
   return (stream << A.to_string());
 }
 
 bool operator==(const BST &A, const BST &B) { return (A.equals(B)); }
 
-BST &BST::operator=(const BST &A) {
+BST& BST::operator=(const BST &A) {
   if (this != &A) {
     BST temp = A;
     swap(this->nil, temp.nil);
